@@ -1,0 +1,9 @@
+.env
+.env.*
+*cred*
+*token*
+*secret*
+*.key
+*.pem
+.DS_Store
+Thumbs.db

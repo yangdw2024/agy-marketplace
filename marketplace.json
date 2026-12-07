@@ -1,0 +1,77 @@
+{
+  "name": "yangdw2024-agy-marketplace",
+  "owner": {
+    "name": "yangdw2024",
+    "url": "https://github.com/yangdw2024"
+  },
+  "metadata": {
+    "description": "Antigravity 2.0 plugin marketplace by yangdw2024 — real-browser CDP & multi-client OAuth 2.1 gateway, Windows desktop automation, university Web/SSH HPC copilot, and computational chemistry Mission Control.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "agy-local-browser",
+      "description": "Real local Chrome/Edge/Brave CDP bridge + OAuth 2.1 multi-MCP gateway for Gemini, ChatGPT, and Claude.ai.",
+      "version": "0.11.0",
+      "author": {
+        "name": "yangdw2024"
+      },
+      "homepage": "https://github.com/yangdw2024/local-browser-mcp",
+      "repository": "https://github.com/yangdw2024/local-browser-mcp",
+      "license": "MIT",
+      "keywords": ["browser", "cdp", "oauth", "mcp", "gemini", "chatgpt", "claude"],
+      "source": {
+        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-local-browser-0.11.0.zip",
+        "sha256": "b3403d9827cc765d20fe7bf3b45f3a431a7ba461e9890a61e4fe637ac936456c"
+      }
+    },
+    {
+      "name": "agy-omni-desktop",
+      "description": "Industrial Windows desktop GUI automation via COM UIA tree diffs, background PrintWindow capture, dual OCR, and Macro v2 playbooks.",
+      "version": "0.4.1",
+      "author": {
+        "name": "yangdw2024"
+      },
+      "homepage": "https://github.com/yangdw2024/omni-desktop-mcp",
+      "repository": "https://github.com/yangdw2024/omni-desktop-mcp",
+      "license": "MIT",
+      "keywords": ["desktop", "windows", "uia", "ocr", "automation", "computer-use"],
+      "source": {
+        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-omni-desktop-0.4.1.zip",
+        "sha256": "883dd3aea19d70e93df9b38058d02b72115e2a65f83f110fd16a346afa063cc1"
+      }
+    },
+    {
+      "name": "agy-hpc-copilot",
+      "description": "Zero-hardcoding copilot for university Web HPC portals (KKVIEW/Sugon AC/Open OnDemand/Donau/LiCO) and SSH clusters (Slurm/SGE/PBS).",
+      "version": "1.1.1",
+      "author": {
+        "name": "yangdw2024"
+      },
+      "homepage": "https://github.com/yangdw2024/hpc-web-copilot",
+      "repository": "https://github.com/yangdw2024/hpc-web-copilot",
+      "license": "MIT",
+      "keywords": ["hpc", "slurm", "sge", "pbs", "supercomputing", "gaussian", "orca", "gromacs"],
+      "source": {
+        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-hpc-copilot-1.1.1.zip",
+        "sha256": "6611c660a6ce62eddaa9b0dac52e2221ba127792219acba2a060c683e8689131"
+      }
+    },
+    {
+      "name": "agy-quantchem-suite",
+      "description": "Computational chemistry Mission Control & Open-Source Software Hub: molecule pipeline matrix, peer-reviewer auditor, self-healing .gjf generator, journal SI packager, and 17 Gaussian MCP tools.",
+      "version": "0.8.0",
+      "author": {
+        "name": "yangdw2024"
+      },
+      "homepage": "https://github.com/yangdw2024/gaussian-dsh-plugin",
+      "repository": "https://github.com/yangdw2024/gaussian-dsh-plugin",
+      "license": "MIT",
+      "keywords": ["quantchem", "gaussian", "multiwfn", "vmd", "dft", "chemistry", "opv"],
+      "source": {
+        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-quantchem-suite-0.8.0.zip",
+        "sha256": "8f2ea7b7afac54dd5801e7d45474d5be242f9fd5c1276f7b89a0617f320eea19"
+      }
+    }
+  ]
+}
