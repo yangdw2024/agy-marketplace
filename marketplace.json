@@ -19,10 +19,18 @@
       "homepage": "https://github.com/yangdw2024/local-browser-mcp",
       "repository": "https://github.com/yangdw2024/local-browser-mcp",
       "license": "MIT",
-      "keywords": ["browser", "cdp", "oauth", "mcp", "gemini", "chatgpt", "claude"],
+      "keywords": [
+        "browser",
+        "cdp",
+        "oauth",
+        "mcp",
+        "gemini",
+        "chatgpt",
+        "claude"
+      ],
       "source": {
-        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-local-browser-0.11.0.zip",
-        "sha256": "b3403d9827cc765d20fe7bf3b45f3a431a7ba461e9890a61e4fe637ac936456c"
+        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v0.11.0/agy-local-browser-0.11.0.zip",
+        "sha256": "b7e723dbf25d1297f182c63f716696a02fead9a0c75efbab215dc0b0c776303d"
       }
     },
     {
@@ -35,10 +43,17 @@
       "homepage": "https://github.com/yangdw2024/omni-desktop-mcp",
       "repository": "https://github.com/yangdw2024/omni-desktop-mcp",
       "license": "MIT",
-      "keywords": ["desktop", "windows", "uia", "ocr", "automation", "computer-use"],
+      "keywords": [
+        "desktop",
+        "windows",
+        "uia",
+        "ocr",
+        "automation",
+        "computer-use"
+      ],
       "source": {
-        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-omni-desktop-0.4.1.zip",
-        "sha256": "883dd3aea19d70e93df9b38058d02b72115e2a65f83f110fd16a346afa063cc1"
+        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.4.1/agy-omni-desktop-0.4.1.zip",
+        "sha256": "9b03b713aa5147bd6a2731d0207c4b16ffa8bb61ed0b8b0401a9bc3335c9c657"
       }
     },
     {
@@ -51,10 +66,19 @@
       "homepage": "https://github.com/yangdw2024/hpc-web-copilot",
       "repository": "https://github.com/yangdw2024/hpc-web-copilot",
       "license": "MIT",
-      "keywords": ["hpc", "slurm", "sge", "pbs", "supercomputing", "gaussian", "orca", "gromacs"],
+      "keywords": [
+        "hpc",
+        "slurm",
+        "sge",
+        "pbs",
+        "supercomputing",
+        "gaussian",
+        "orca",
+        "gromacs"
+      ],
       "source": {
-        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-hpc-copilot-1.1.1.zip",
-        "sha256": "6611c660a6ce62eddaa9b0dac52e2221ba127792219acba2a060c683e8689131"
+        "url": "https://github.com/yangdw2024/hpc-web-copilot/releases/download/v1.1.1/agy-hpc-copilot-1.1.1.zip",
+        "sha256": "b87cfa51846351a9c35b19680892327cd17a3bde015f77e12b749de6458a7b0c"
       }
     },
     {
@@ -67,10 +91,18 @@
       "homepage": "https://github.com/yangdw2024/gaussian-dsh-plugin",
       "repository": "https://github.com/yangdw2024/gaussian-dsh-plugin",
       "license": "MIT",
-      "keywords": ["quantchem", "gaussian", "multiwfn", "vmd", "dft", "chemistry", "opv"],
+      "keywords": [
+        "quantchem",
+        "gaussian",
+        "multiwfn",
+        "vmd",
+        "dft",
+        "chemistry",
+        "opv"
+      ],
       "source": {
-        "url": "https://github.com/yangdw2024/agy-marketplace/releases/download/v1.0.0/agy-quantchem-suite-0.8.0.zip",
-        "sha256": "8f2ea7b7afac54dd5801e7d45474d5be242f9fd5c1276f7b89a0617f320eea19"
+        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.8.0/agy-quantchem-suite-0.8.0.zip",
+        "sha256": "66d44565d8150a71ddb5624daa67214505a1141795f4a7d89641cbd1d316ea2e"
       }
     }
   ]

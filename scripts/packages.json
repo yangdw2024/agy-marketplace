@@ -1,0 +1,6 @@
+{
+  "agy-local-browser": { "path": "antigravity-plugin/agy-local-browser", "npm": "local-browser-mcp" },
+  "agy-omni-desktop": { "path": "antigravity-plugin/agy-omni-desktop", "npm": "@yangdw2024/omni-desktop-mcp", "pypi": "omni-desktop-mcp" },
+  "agy-hpc-copilot": { "path": "antigravity-plugin/agy-hpc-copilot", "npm": "@yangdw2024/hpc-web-copilot" },
+  "agy-quantchem-suite": { "path": "antigravity-plugin/agy-quantchem-suite", "npm": "@yangdw2024/gp" }
+}
