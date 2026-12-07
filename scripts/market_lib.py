@@ -111,9 +111,20 @@ def apply_update(plugin: dict[str, Any], version: str, url: str, sha256: str) ->
 
 
 def fetch_latest_release(slug: str) -> dict[str, Any] | None:
+    """Return the newest non-draft, non-prerelease semver (vX.Y.Z) release, ignoring archival tags like zenodo-*."""
     try:
-        return http_get_json(f"https://api.github.com/repos/{slug}/releases/latest")
+        releases = http_get_json(f"https://api.github.com/repos/{slug}/releases?per_page=20")
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return None
         raise
+    if not isinstance(releases, list):
+        return None
+    for rel in releases:
+        if not isinstance(rel, dict) or rel.get("draft") or rel.get("prerelease"):
+            continue
+        tag = str(rel.get("tag_name") or "")
+        ver = tag[1:] if tag.startswith("v") else tag
+        if SEMVER_RE.match(ver):
+            return rel
+    return None
