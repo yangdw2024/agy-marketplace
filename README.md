@@ -19,6 +19,19 @@ A self-hosted catalog (`marketplace.json`) of Antigravity 2.0 plugins by **yangd
 
 Current versions and checksums live in [`marketplace.json`](marketplace.json).
 
+## Live Visual Showcase (Recorded by `omni-desktop-mcp v0.5.0`)
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/yangdw2024/omni-desktop-mcp"><img src="https://raw.githubusercontent.com/yangdw2024/omni-desktop-mcp/main/docs/media/demo.gif" alt="agy-omni-desktop demo" /></a><br /><sub><b>agy-omni-desktop</b> — Windows UIA Diff, Ghost Cursor &amp; Demo Studio v2</sub></td>
+    <td width="50%"><a href="https://github.com/yangdw2024/local-browser-mcp"><img src="https://raw.githubusercontent.com/yangdw2024/local-browser-mcp/main/docs/media/demo.gif" alt="agy-local-browser demo" /></a><br /><sub><b>agy-local-browser</b> — Real Browser CDP &amp; OAuth 2.1 Multi-Client Gateway</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/yangdw2024/hpc-web-copilot"><img src="https://raw.githubusercontent.com/yangdw2024/hpc-web-copilot/main/docs/media/demo.gif" alt="agy-hpc-copilot demo" /></a><br /><sub><b>agy-hpc-copilot</b> — University Web HPC Portals &amp; SSH Cluster Copilot</sub></td>
+    <td width="50%"><a href="https://github.com/yangdw2024/gaussian-dsh-plugin"><img src="https://raw.githubusercontent.com/yangdw2024/gaussian-dsh-plugin/main/docs/media/demo.gif" alt="agy-quantchem-suite demo" /></a><br /><sub><b>agy-quantchem-suite</b> — Computational Chemistry Mission Control &amp; 19-Tool Hub</sub></td>
+  </tr>
+</table>
+
 ## Install
 
 One command (Windows PowerShell): downloads the bundle, checks its SHA256 against the catalog,
