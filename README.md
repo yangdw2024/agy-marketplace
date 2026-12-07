@@ -1,5 +1,7 @@
 # yangdw2024 Antigravity Plugin Marketplace
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932667.svg)](https://doi.org/10.5281/zenodo.24932667)
+
 A self-hosted catalog (`marketplace.json`) of Antigravity 2.0 plugins by **yangdw2024**.
 
 > [!NOTE]
