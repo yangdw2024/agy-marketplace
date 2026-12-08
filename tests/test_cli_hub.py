@@ -78,6 +78,61 @@ class TestCliHubAndMetaSkill(unittest.TestCase):
         self.assertEqual(parsed["data"]["plugins"][0]["name"], "agy-local-browser")
         self.assertFalse(sync_clis_catalog(json.loads((ROOT / "marketplace.json").read_text(encoding="utf-8"))))
 
+        # Bundled meta-skill script stays in sync and works standalone from an isolated temp directory
+        bundled_script = ROOT / "skills" / "agy-market" / "scripts" / "agy_market.py"
+        self.assertTrue(bundled_script.is_file())
+        self.assertEqual(
+            bundled_script.read_text(encoding="utf-8"),
+            (ROOT / "scripts" / "agy_market.py").read_text(encoding="utf-8"),
+        )
+        ver = subprocess.run(
+            [sys.executable, str(bundled_script), "--version"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        self.assertIn("1.2.0", ver.stdout)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            import http.server
+            import threading
+
+            class _Handler(http.server.BaseHTTPRequestHandler):
+                def do_GET(self):  # noqa: N802
+                    fname = "marketplace.json" if "marketplace.json" in self.path else "clis.json"
+                    data = (ROOT / fname).read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(data)
+
+                def log_message(self, *_args):
+                    pass
+
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+            th = threading.Thread(target=srv.serve_forever, daemon=True)
+            th.start()
+            try:
+                import os
+
+                port = srv.server_address[1]
+                env = {**os.environ, "AGY_MARKET_BASE_URL": f"http://127.0.0.1:{port}"}
+                standalone = subprocess.run(
+                    [sys.executable, str(bundled_script), "search", "quantchem", "--kind", "cli", "--json"],
+                    cwd=tmp,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    check=True,
+                )
+                st_json = json.loads(standalone.stdout)
+                self.assertEqual(st_json["data"]["clis"][0]["name"], "gp-cli")
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

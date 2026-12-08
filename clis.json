@@ -115,7 +115,7 @@
         "gp"
       ],
       "plugin": "agy-quantchem-suite",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "summary": "Pure Quantum Chemistry CLI & stateful campaign REPL (scan/parse/audit/heal/si/doctor) with 3-layer execution safety gate (GAUSSIAN_ALLOW_REAL_EXECUTION=false).",
       "commands": [
         "doctor",

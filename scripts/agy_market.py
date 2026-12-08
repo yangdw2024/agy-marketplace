@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
+VERSION = "1.2.0"
+DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/yangdw2024/agy-marketplace/main"
 ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE_PATH = ROOT / "marketplace.json"
 CLIS_PATH = ROOT / "clis.json"
@@ -33,10 +37,35 @@ def _err(code: str, message: str, hint: str = "") -> dict[str, Any]:
     return {"ok": False, "error": {"code": code, "message": message, "hint": hint}}
 
 
-def _load_catalog(root: Path = ROOT) -> tuple[dict[str, Any], dict[str, Any]]:
-    mkt = json.loads((root / "marketplace.json").read_text(encoding="utf-8"))
-    clis_file = root / "clis.json"
-    clis = json.loads(clis_file.read_text(encoding="utf-8")) if clis_file.is_file() else {"clis": []}
+def _fetch_remote_json(url: str, timeout: float = 10.0) -> dict[str, Any]:
+    req = urllib.request.Request(url, headers={"User-Agent": f"agy-market/{VERSION}"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _load_catalog(root: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    env_root = os.environ.get("AGY_MARKET_ROOT", "").strip()
+    candidates: list[Path] = []
+    if root is not None:
+        candidates.append(root)
+    if env_root:
+        candidates.append(Path(env_root).expanduser().resolve())
+    candidates.extend([ROOT, Path.cwd()])
+
+    for base in candidates:
+        mkt_p = base / "marketplace.json"
+        if mkt_p.is_file():
+            mkt = json.loads(mkt_p.read_text(encoding="utf-8"))
+            clis_p = base / "clis.json"
+            clis = json.loads(clis_p.read_text(encoding="utf-8")) if clis_p.is_file() else {"clis": []}
+            return mkt, clis
+
+    remote_base = os.environ.get("AGY_MARKET_BASE_URL", DEFAULT_REMOTE_BASE).rstrip("/")
+    mkt = _fetch_remote_json(f"{remote_base}/marketplace.json")
+    try:
+        clis = _fetch_remote_json(f"{remote_base}/clis.json")
+    except Exception:
+        clis = {"clis": []}
     return mkt, clis
 
 
@@ -49,7 +78,7 @@ def _emit(payload: dict[str, Any], *, as_json: bool) -> None:
     sys.stdout.flush()
 
 
-def cmd_search(query: str, *, kind: str = "all", root: Path = ROOT) -> dict[str, Any]:
+def cmd_search(query: str, *, kind: str = "all", root: Path | None = None) -> dict[str, Any]:
     mkt, clis = _load_catalog(root)
     q = (query or "").strip().lower()
     cli_by_plugin = {c.get("plugin"): c for c in clis.get("clis", [])}
@@ -96,7 +125,7 @@ def cmd_search(query: str, *, kind: str = "all", root: Path = ROOT) -> dict[str,
     })
 
 
-def cmd_info(name: str, *, root: Path = ROOT) -> tuple[int, dict[str, Any]]:
+def cmd_info(name: str, *, root: Path | None = None) -> tuple[int, dict[str, Any]]:
     mkt, clis = _load_catalog(root)
     key = (name or "").strip().lower()
     plugin = next((p for p in mkt.get("plugins", []) if str(p.get("name", "")).lower() == key), None)
@@ -116,7 +145,7 @@ def cmd_info(name: str, *, root: Path = ROOT) -> tuple[int, dict[str, Any]]:
     return 0, _ok({"plugin": plugin, "cli": cli_entry})
 
 
-def cmd_doctor(*, root: Path = ROOT, plugins_dir: Path | None = None) -> dict[str, Any]:
+def cmd_doctor(*, root: Path | None = None, plugins_dir: Path | None = None) -> dict[str, Any]:
     mkt, clis = _load_catalog(root)
     pdir = plugins_dir or (Path.home() / ".gemini" / "config" / "plugins")
 
@@ -170,7 +199,7 @@ def cmd_install(
     *,
     mode: str = "auto",
     dry_run: bool = False,
-    root: Path = ROOT,
+    root: Path | None = None,
     run_fn: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
 ) -> tuple[int, dict[str, Any]]:
     code, info = cmd_info(name, root=root)
@@ -219,6 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
     p = argparse.ArgumentParser(prog="agy-market", description="Discover, inspect, and install yangdw2024 Antigravity Plugins + Agent CLIs.", parents=[common])
+    p.add_argument("--version", action="version", version=f"agy-market {VERSION}")
     sub = p.add_subparsers(dest="_subcmd", required=True)
 
     ps = sub.add_parser("search", parents=[common], help="Search plugins and companion Agent CLIs.")
@@ -251,20 +281,26 @@ def main(argv: list[str] | None = None) -> int:
         return code
 
     cmd = args._subcmd
-    if cmd == "search":
-        _emit(cmd_search(args.query, kind=args.kind), as_json=as_json)
-        return 0
-    if cmd == "info":
-        code, payload = cmd_info(args.name)
-        _emit(payload, as_json=as_json)
-        return code
-    if cmd == "doctor":
-        _emit(cmd_doctor(), as_json=as_json)
-        return 0
-    if cmd == "install":
-        code, payload = cmd_install(args.name, mode=args.mode, dry_run=args.dry_run)
-        _emit(payload, as_json=as_json)
-        return code
+    try:
+        if cmd == "search":
+            _emit(cmd_search(args.query, kind=args.kind), as_json=as_json)
+            return 0
+        if cmd == "info":
+            code, payload = cmd_info(args.name)
+            _emit(payload, as_json=as_json)
+            return code
+        if cmd == "doctor":
+            _emit(cmd_doctor(), as_json=as_json)
+            return 0
+        if cmd == "install":
+            code, payload = cmd_install(args.name, mode=args.mode, dry_run=args.dry_run)
+            _emit(payload, as_json=as_json)
+            return code
+    except Exception as exc:
+        if as_json:
+            _emit(_err("catalog_error", str(exc), "Check network connectivity or set AGY_MARKET_ROOT."), as_json=True)
+            return 1
+        raise
     return 2
 
 

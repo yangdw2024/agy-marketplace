@@ -12,7 +12,7 @@ homepage: https://github.com/yangdw2024/agy-marketplace
 
 # AGY Market Meta-Skill (`v1.2.0`)
 
-Discover and install both **Antigravity 2.0 Sidecar/MCP Plugins** (`marketplace.json`) and **Zero-Schema-Tax Agent CLIs** (`clis.json`):
+Discover and install both **Antigravity 2.0 Sidecar/MCP Plugins** (`marketplace.json`) and **Zero-Schema-Tax Agent CLIs** (`clis.json`). Run the bundled `scripts/agy_market.py` directly from this skill directory (works offline inside the `agy-marketplace` repo or standalone via GitHub raw catalog fallback):
 
 ```bash
 # Search plugins and companion CLIs
