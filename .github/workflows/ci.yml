@@ -19,6 +19,11 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Meta-skill CLI Hub smoke checks
+        run: |
+          python scripts/agy_market.py search --json
+          python scripts/agy_market.py doctor --json
+          python scripts/agy_market.py install agy-omni-desktop --mode all --dry-run --json
       - name: Download every bundle and verify SHA256 + plugin.json
         run: python scripts/verify_sources.py
       - name: Version-sync report (marketplace / release / plugin.json / npm / PyPI)

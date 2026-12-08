@@ -15,6 +15,7 @@ import argparse
 import sys
 
 from market_lib import (
+    ROOT,
     apply_update,
     dump_manifest,
     fetch_latest_release,
@@ -25,6 +26,29 @@ from market_lib import (
     repo_slug,
     sha256_hex,
 )
+
+
+def sync_clis_catalog(manifest: dict) -> bool:
+    """Keep clis.json entry versions synchronized with marketplace.json plugin versions."""
+    clis_path = ROOT / "clis.json"
+    if not clis_path.is_file():
+        return False
+    import json
+    clis_data = json.loads(clis_path.read_text(encoding="utf-8"))
+    ver_by_plugin = {p.get("name"): p.get("version") for p in manifest.get("plugins", [])}
+    mkt_ver = (manifest.get("metadata") or {}).get("version")
+    changed = False
+    if mkt_ver and clis_data.get("version") != mkt_ver:
+        clis_data["version"] = mkt_ver
+        changed = True
+    for entry in clis_data.get("clis", []):
+        pname = entry.get("plugin")
+        if pname in ver_by_plugin and entry.get("version") != ver_by_plugin[pname]:
+            entry["version"] = ver_by_plugin[pname]
+            changed = True
+    if changed:
+        dump_manifest(clis_data, clis_path)
+    return changed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     if changed_any:
         dump_manifest(data)
         print("marketplace.json updated")
+    if sync_clis_catalog(data):
+        print("clis.json updated")
     return 1 if problems else 0
 
 

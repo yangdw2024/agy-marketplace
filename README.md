@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932667.svg)](https://doi.org/10.5281/zenodo.24932667)
 
-A self-hosted catalog (`marketplace.json`) of Antigravity 2.0 plugins by **yangdw2024**.
+A self-hosted **Plugins + Agent CLIs** catalog (`marketplace.json` + `clis.json`) for Antigravity 2.0 and zero-schema-tax terminal agents by **yangdw2024**.
 
 > [!NOTE]
 > This is a **personal, community-run catalog**, not the official Antigravity Agent Marketplace.
@@ -10,14 +10,16 @@ A self-hosted catalog (`marketplace.json`) of Antigravity 2.0 plugins by **yangd
 > self-service submission. The plugins below are therefore installed from this catalog with the
 > `agy` CLI, not from the in-app marketplace page.
 
-## Plugins
+## Plugins + Companion Agent CLIs (`marketplace.json` & `clis.json`)
 
-| Plugin | What it does | Platform | Source |
-| :--- | :--- | :--- | :--- |
-| `agy-local-browser` | Drives your real Chrome / Edge / Brave over CDP (keeps logins), plus an OAuth 2.1 gateway so web Gemini / ChatGPT / Claude can call local tools | Windows, macOS, Linux | [local-browser-mcp](https://github.com/yangdw2024/local-browser-mcp) |
-| `agy-omni-desktop` | Windows desktop GUI automation: UIA tree diffs, background capture, OCR, macro playbooks, demo recorder | Windows | [omni-desktop-mcp](https://github.com/yangdw2024/omni-desktop-mcp) |
-| `agy-hpc-copilot` | University web HPC portals (KKVIEW, Sugon AC, Open OnDemand, Donau, LiCO) and SSH clusters (Slurm / SGE / PBS) | Windows, macOS, Linux | [hpc-web-copilot](https://github.com/yangdw2024/hpc-web-copilot) |
-| `agy-quantchem-suite` | Gaussian 16 project dashboard: job matrix, reviewer-style audit, failed-job repair, SI packaging, local tool hub | Windows (Linux partial) | [gaussian-dsh-plugin](https://github.com/yangdw2024/gaussian-dsh-plugin) |
+| Plugin | Agent CLI (`--json`) | What it does | Platform | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| `agy-local-browser` | `local-browser-mcp` | Drives your real Chrome / Edge / Brave over CDP, Site Adapters, Two-Stage QR Handoff, plus an OAuth 2.1 gateway | Windows, macOS, Linux | [local-browser-mcp](https://github.com/yangdw2024/local-browser-mcp) |
+| `agy-omni-desktop` | `omni-desktop` (+ REPL) | Windows desktop GUI automation: UIA tree diffs, background capture, OCR, macro playbooks, Preview Protocol recorder | Windows | [omni-desktop-mcp](https://github.com/yangdw2024/omni-desktop-mcp) |
+| `agy-hpc-copilot` | `hpc-web-copilot` | University web HPC portals (KKVIEW, Sugon AC, Open OnDemand, Donau, LiCO) and SSH clusters (Slurm / SGE / PBS) | Windows, macOS, Linux | [hpc-web-copilot](https://github.com/yangdw2024/hpc-web-copilot) |
+| `agy-quantchem-suite` | `gp-cli` / `quantchem` (+ REPL) | Gaussian 16 project dashboard & CLI: scan, audit, heal, SI packaging, local tool hub | Windows (Linux partial) | [gaussian-dsh-plugin](https://github.com/yangdw2024/gaussian-dsh-plugin) |
+
+Use the bundled [`skills/agy-market/SKILL.md`](skills/agy-market/SKILL.md) meta-skill (`scripts/agy_market.py search|info|doctor|install --json`) so any AI agent can discover and install both plugins and CLIs automatically.
 
 Current versions and checksums live in [`marketplace.json`](marketplace.json).
 

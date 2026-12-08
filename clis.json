@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "version": "1.2.0",
+  "description": "Agent-First CLI Hub paired with yangdw2024 Antigravity 2.0 plugins: zero-schema-tax --json commands, stateful REPLs, and dry-run safety gates.",
+  "clis": [
+    {
+      "name": "local-browser-mcp",
+      "aliases": [
+        "local-browser-mcp"
+      ],
+      "plugin": "agy-local-browser",
+      "version": "0.12.0",
+      "summary": "Real Chrome/Edge/Brave CDP CLI (open/read/click/type/screenshot/network/tabs), local read-only Site Adapters, two-stage QR handoff (wait-for-human --begin/--complete), and OAuth 2.1 multi-MCP gateway.",
+      "commands": [
+        "doctor",
+        "tabs",
+        "open",
+        "read",
+        "click",
+        "type",
+        "screenshot",
+        "network",
+        "wait-for-human",
+        "adapter",
+        "gateway",
+        "ask",
+        "serve"
+      ],
+      "json_flag": "--json",
+      "repl": false,
+      "dry_run": true,
+      "packages": {
+        "npm": "local-browser-mcp"
+      },
+      "install_cmds": [
+        "npm install -g local-browser-mcp"
+      ],
+      "detect_binaries": [
+        "local-browser-mcp"
+      ],
+      "homepage": "https://github.com/yangdw2024/local-browser-mcp"
+    },
+    {
+      "name": "omni-desktop",
+      "aliases": [
+        "omni-desktop",
+        "omni-desktop-mcp"
+      ],
+      "plugin": "agy-omni-desktop",
+      "version": "0.6.0",
+      "summary": "Agent-first Windows desktop control CLI & stateful REPL (COM UIA diffs, PrintWindow capture, dual OCR, Demo Studio Preview Protocol trajectory.json, and guarded douyin-open-cli preview).",
+      "commands": [
+        "windows",
+        "observe",
+        "act",
+        "status",
+        "doctor",
+        "media",
+        "record",
+        "ghost-cursor"
+      ],
+      "json_flag": "--json",
+      "repl": true,
+      "dry_run": true,
+      "packages": {
+        "pypi": "omni-desktop-mcp",
+        "npm": "@yangdw2024/omni-desktop-mcp"
+      },
+      "install_cmds": [
+        "pip install \"omni-desktop-mcp[full]\""
+      ],
+      "detect_binaries": [
+        "omni-desktop",
+        "omni-desktop-mcp"
+      ],
+      "homepage": "https://github.com/yangdw2024/omni-desktop-mcp"
+    },
+    {
+      "name": "hpc-web-copilot",
+      "aliases": [
+        "hpc-web-copilot"
+      ],
+      "plugin": "agy-hpc-copilot",
+      "version": "1.2.0",
+      "summary": "Zero-hardcoding HPC CLI reading external ~/.hpc-web-copilot/profiles/ (profiles/probe/status/gen-job/qr-handoff) for university Web portals & Slurm/SGE/PBS clusters.",
+      "commands": [
+        "status",
+        "profiles",
+        "probe",
+        "gen-job",
+        "qr-handoff",
+        "install",
+        "uninstall",
+        "path"
+      ],
+      "json_flag": "--json",
+      "repl": false,
+      "dry_run": true,
+      "packages": {
+        "npm": "@yangdw2024/hpc-web-copilot"
+      },
+      "install_cmds": [
+        "npm install -g @yangdw2024/hpc-web-copilot"
+      ],
+      "detect_binaries": [
+        "hpc-web-copilot"
+      ],
+      "homepage": "https://github.com/yangdw2024/hpc-web-copilot"
+    },
+    {
+      "name": "gp-cli",
+      "aliases": [
+        "gp-cli",
+        "quantchem",
+        "gp"
+      ],
+      "plugin": "agy-quantchem-suite",
+      "version": "0.9.0",
+      "summary": "Pure Quantum Chemistry CLI & stateful campaign REPL (scan/parse/audit/heal/si/doctor) with 3-layer execution safety gate (GAUSSIAN_ALLOW_REAL_EXECUTION=false).",
+      "commands": [
+        "doctor",
+        "scan",
+        "parse",
+        "audit",
+        "heal",
+        "si",
+        "repl",
+        "audit-export",
+        "approve",
+        "mcp"
+      ],
+      "json_flag": "--json",
+      "repl": true,
+      "dry_run": true,
+      "packages": {
+        "npm": "@yangdw2024/gp"
+      },
+      "install_cmds": [
+        "npm install -g @yangdw2024/gp"
+      ],
+      "detect_binaries": [
+        "gp-cli",
+        "quantchem",
+        "gp"
+      ],
+      "powershell_note": "In Windows PowerShell use gp-cli or quantchem (bare gp aliases Get-ItemProperty).",
+      "homepage": "https://github.com/yangdw2024/gaussian-dsh-plugin"
+    }
+  ]
+}

@@ -5,14 +5,14 @@
     "url": "https://github.com/yangdw2024"
   },
   "metadata": {
-    "description": "Antigravity 2.0 plugin marketplace by yangdw2024 — real-browser CDP & multi-client OAuth 2.1 gateway, Windows desktop automation, university Web/SSH HPC copilot, and computational chemistry Mission Control.",
-    "version": "1.1.0"
+    "description": "Antigravity 2.0 Plugins + Agent-First CLIs marketplace by yangdw2024 — real-browser CDP & OAuth 2.1 gateway, Windows desktop automation, university Web/SSH HPC copilot, and computational chemistry Mission Control.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "agy-local-browser",
       "description": "Real local Chrome/Edge/Brave CDP bridge + OAuth 2.1 multi-MCP gateway for Gemini, ChatGPT, and Claude.ai.",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -29,14 +29,38 @@
         "claude"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v0.11.0/agy-local-browser-0.11.0.zip",
-        "sha256": "b7e723dbf25d1297f182c63f716696a02fead9a0c75efbab215dc0b0c776303d"
+        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v0.12.0/agy-local-browser-0.12.0.zip",
+        "sha256": "aa1cadc53d35b1eafd9e681fb13923d7a49546fc3357c695af2b3cc20a2e1cc1"
+      },
+      "cli": {
+        "entry": "local-browser-mcp",
+        "aliases": [
+          "local-browser-mcp"
+        ],
+        "json": true,
+        "repl": false,
+        "commands": [
+          "doctor",
+          "tabs",
+          "open",
+          "read",
+          "click",
+          "type",
+          "screenshot",
+          "network",
+          "wait-for-human",
+          "adapter",
+          "gateway",
+          "ask",
+          "serve"
+        ],
+        "install": "npm install -g local-browser-mcp"
       }
     },
     {
       "name": "agy-omni-desktop",
       "description": "Industrial Windows desktop GUI automation via COM UIA tree diffs, background PrintWindow capture, dual OCR, and Macro v2 playbooks.",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -52,14 +76,34 @@
         "computer-use"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.5.0/agy-omni-desktop-0.5.0.zip",
-        "sha256": "60980f17badaab3af27a802d6d864790dd565760c3f2cda10f4bc9bdac521958"
+        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.6.0/agy-omni-desktop-0.6.0.zip",
+        "sha256": "b2ac404a6acdf6e5a1800f9f3eb07158c9e6a6590fa3830394dd3536e69a1275"
+      },
+      "cli": {
+        "entry": "omni-desktop",
+        "aliases": [
+          "omni-desktop",
+          "omni-desktop-mcp"
+        ],
+        "json": true,
+        "repl": true,
+        "commands": [
+          "windows",
+          "observe",
+          "act",
+          "status",
+          "doctor",
+          "media",
+          "record",
+          "ghost-cursor"
+        ],
+        "install": "pip install \"omni-desktop-mcp[full]\""
       }
     },
     {
       "name": "agy-hpc-copilot",
       "description": "Zero-hardcoding copilot for university Web HPC portals (KKVIEW/Sugon AC/Open OnDemand/Donau/LiCO) and SSH clusters (Slurm/SGE/PBS).",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -77,14 +121,33 @@
         "gromacs"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/hpc-web-copilot/releases/download/v1.1.1/agy-hpc-copilot-1.1.1.zip",
-        "sha256": "b87cfa51846351a9c35b19680892327cd17a3bde015f77e12b749de6458a7b0c"
+        "url": "https://github.com/yangdw2024/hpc-web-copilot/releases/download/v1.2.0/agy-hpc-copilot-1.2.0.zip",
+        "sha256": "b51911bf175dd7c52934c68d06052454bc42033a64e7da266e216431d6af0f1b"
+      },
+      "cli": {
+        "entry": "hpc-web-copilot",
+        "aliases": [
+          "hpc-web-copilot"
+        ],
+        "json": true,
+        "repl": false,
+        "commands": [
+          "status",
+          "profiles",
+          "probe",
+          "gen-job",
+          "qr-handoff",
+          "install",
+          "uninstall",
+          "path"
+        ],
+        "install": "npm install -g @yangdw2024/hpc-web-copilot"
       }
     },
     {
       "name": "agy-quantchem-suite",
       "description": "Computational chemistry Mission Control & Open-Source Software Hub: molecule pipeline matrix, peer-reviewer auditor, self-healing .gjf generator, journal SI packager, and 17 Gaussian MCP tools.",
-      "version": "0.8.2",
+      "version": "0.9.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -101,8 +164,31 @@
         "opv"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.8.2/agy-quantchem-suite-0.8.2.zip",
-        "sha256": "1945a32b451125aa9b74a43c119dbd99d500de50f6da514fe831bb48be9cf83d"
+        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.9.0/agy-quantchem-suite-0.9.0.zip",
+        "sha256": "09723c0b318d2e8d63a055eec39ab8ff50166da3e1e998ba8de29da4281a17a4"
+      },
+      "cli": {
+        "entry": "gp-cli",
+        "aliases": [
+          "gp-cli",
+          "quantchem",
+          "gp"
+        ],
+        "json": true,
+        "repl": true,
+        "commands": [
+          "doctor",
+          "scan",
+          "parse",
+          "audit",
+          "heal",
+          "si",
+          "repl",
+          "audit-export",
+          "approve",
+          "mcp"
+        ],
+        "install": "npm install -g @yangdw2024/gp"
       }
     }
   ]
