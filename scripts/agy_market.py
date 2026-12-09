@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 DEFAULT_REMOTE_BASE = "https://raw.githubusercontent.com/yangdw2024/agy-marketplace/main"
 ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE_PATH = ROOT / "marketplace.json"
@@ -38,6 +38,11 @@ def _err(code: str, message: str, hint: str = "") -> dict[str, Any]:
 
 
 def _fetch_remote_json(url: str, timeout: float = 10.0) -> dict[str, Any]:
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" and not (parsed.scheme == "http" and host in ("127.0.0.1", "localhost", "::1")):
+        raise ValueError(f"Refusing non-HTTPS remote catalog URL: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": f"agy-market/{VERSION}"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))

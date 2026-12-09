@@ -63,7 +63,7 @@ class TestCliHubAndMetaSkill(unittest.TestCase):
     def test_agy_market_cli_subprocess_and_meta_skill(self) -> None:
         skill_md = (ROOT / "skills" / "agy-market" / "SKILL.md").read_text(encoding="utf-8")
         self.assertRegex(skill_md, r"(?m)^name:\s*agy-market\s*$")
-        self.assertRegex(skill_md, r"(?m)^version:\s*1\.2\.0\s*$")
+        self.assertRegex(skill_md, r"(?m)^version:\s*1\.2\.1\s*$")
 
         proc = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "agy_market.py"), "search", "browser", "--json"],
@@ -92,7 +92,7 @@ class TestCliHubAndMetaSkill(unittest.TestCase):
             encoding="utf-8",
             check=True,
         )
-        self.assertIn("1.2.0", ver.stdout)
+        self.assertIn("1.2.1", ver.stdout)
 
         with tempfile.TemporaryDirectory() as tmp:
             import http.server

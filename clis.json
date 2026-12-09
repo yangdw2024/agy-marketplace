@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Agent-First CLI Hub paired with yangdw2024 Antigravity 2.0 plugins: zero-schema-tax --json commands, stateful REPLs, and dry-run safety gates.",
   "clis": [
     {
@@ -9,7 +9,7 @@
         "local-browser-mcp"
       ],
       "plugin": "agy-local-browser",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "summary": "Real Chrome/Edge/Brave CDP CLI (open/read/click/type/screenshot/network/tabs), local read-only Site Adapters, two-stage QR handoff (wait-for-human --begin/--complete), and OAuth 2.1 multi-MCP gateway.",
       "commands": [
         "doctor",
@@ -47,7 +47,7 @@
         "omni-desktop-mcp"
       ],
       "plugin": "agy-omni-desktop",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "summary": "Agent-first Windows desktop control CLI & stateful REPL (COM UIA diffs, PrintWindow capture, dual OCR, Demo Studio Preview Protocol trajectory.json, and guarded douyin-open-cli preview).",
       "commands": [
         "windows",

@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Antigravity 2.0 Plugins + Agent-First CLIs marketplace by yangdw2024 — real-browser CDP & OAuth 2.1 gateway, Windows desktop automation, university Web/SSH HPC copilot, and computational chemistry Mission Control.",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
       "name": "agy-local-browser",
       "description": "Real local Chrome/Edge/Brave CDP bridge + OAuth 2.1 multi-MCP gateway for Gemini, ChatGPT, and Claude.ai.",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "author": {
         "name": "yangdw2024"
       },
@@ -29,8 +29,8 @@
         "claude"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v0.12.0/agy-local-browser-0.12.0.zip",
-        "sha256": "aa1cadc53d35b1eafd9e681fb13923d7a49546fc3357c695af2b3cc20a2e1cc1"
+        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v0.12.1/agy-local-browser-0.12.1.zip",
+        "sha256": "70cbf60e0edc4f947ff6bb54e119ef5ab6c884dae775acc1b57fa880c858fe2a"
       },
       "cli": {
         "entry": "local-browser-mcp",
@@ -60,7 +60,7 @@
     {
       "name": "agy-omni-desktop",
       "description": "Industrial Windows desktop GUI automation via COM UIA tree diffs, background PrintWindow capture, dual OCR, and Macro v2 playbooks.",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": {
         "name": "yangdw2024"
       },
@@ -76,8 +76,8 @@
         "computer-use"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.6.0/agy-omni-desktop-0.6.0.zip",
-        "sha256": "b2ac404a6acdf6e5a1800f9f3eb07158c9e6a6590fa3830394dd3536e69a1275"
+        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.6.1/agy-omni-desktop-0.6.1.zip",
+        "sha256": "b195a0b8f61a2b4eb8797bfef89fc5a1e07b7c8ec6047f69733058428315ccf9"
       },
       "cli": {
         "entry": "omni-desktop",
