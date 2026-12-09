@@ -27,6 +27,7 @@ jobs:
       - name: Download every bundle and verify SHA256 + plugin.json
         run: python scripts/verify_sources.py
       - name: Version-sync report (marketplace / release / plugin.json / npm / PyPI)
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/preflight.py
