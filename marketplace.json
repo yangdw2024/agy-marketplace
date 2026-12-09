@@ -103,7 +103,7 @@
     {
       "name": "agy-hpc-copilot",
       "description": "Zero-hardcoding copilot for university Web HPC portals (KKVIEW/Sugon AC/Open OnDemand/Donau/LiCO) and SSH clusters (Slurm/SGE/PBS).",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": {
         "name": "yangdw2024"
       },
@@ -121,8 +121,8 @@
         "gromacs"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/hpc-web-copilot/releases/download/v1.2.0/agy-hpc-copilot-1.2.0.zip",
-        "sha256": "b51911bf175dd7c52934c68d06052454bc42033a64e7da266e216431d6af0f1b"
+        "url": "https://github.com/yangdw2024/hpc-web-copilot/releases/download/v1.2.1/agy-hpc-copilot-1.2.1.zip",
+        "sha256": "d2ef3d20238e1cd07ccab323c4828b141e3dc087095deb78e458b52bd945291e"
       },
       "cli": {
         "entry": "hpc-web-copilot",
@@ -147,7 +147,7 @@
     {
       "name": "agy-quantchem-suite",
       "description": "Computational chemistry Mission Control & Open-Source Software Hub: molecule pipeline matrix, peer-reviewer auditor, self-healing .gjf generator, journal SI packager, and 17 Gaussian MCP tools.",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "author": {
         "name": "yangdw2024"
       },
@@ -164,8 +164,8 @@
         "opv"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.9.1/agy-quantchem-suite-0.9.1.zip",
-        "sha256": "b304b2287f71918087d55b614666bd34423c208c2bd3e3ef64877e1f6462e47c"
+        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.9.2/agy-quantchem-suite-0.9.2.zip",
+        "sha256": "23a1475ce9b11eafc1b2bd652793a1d1be8eee413a2184b1bbed4f06eaf71b52"
       },
       "cli": {
         "entry": "gp-cli",
