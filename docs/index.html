@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yangdw2024 · Antigravity Plugin Marketplace &amp; Open-Source DevTools Hub</title>
+  <meta name="description" content="Self-hosted Antigravity 2.0 Plugins, Agent-First CLIs, Computational Chemistry &amp; Local-First AI Infrastructure by yangdw2024." />
+  <style>
+    :root {
+      --bg: #fafbfd;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.08);
+      --term-bg: #0b1120;
+      --term-surface: #111a2e;
+      --term-border: #1e293b;
+      --term-text: #e2e8f0;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 24px 60px -15px rgba(15, 23, 42, 0.16);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 251, 253, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface-muted); }
+
+    /* Hero */
+    .hero { padding: 68px 0 42px; text-align: center; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 860px;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 720px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover { border-color: var(--ink); background: var(--surface-muted); }
+
+    /* Interactive Dark Terminal */
+    .terminal-wrap {
+      max-width: 960px;
+      margin: 0 auto 24px;
+      text-align: left;
+      background: var(--term-bg);
+      color: var(--term-text);
+      border-radius: 16px;
+      border: 1px solid var(--term-border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .term-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--term-border);
+    }
+    .term-dots { display: flex; align-items: center; gap: 7px; }
+    .term-dots span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .term-title { font-family: var(--font-mono); font-size: 12px; color: #94a3b8; margin-left: 8px; }
+    .term-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .term-tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .term-tab:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.06); }
+    .term-tab.active {
+      background: rgba(37, 99, 235, 0.22);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+    }
+    .term-modules {
+      padding: 14px 18px;
+      background: var(--term-surface);
+      border-bottom: 1px solid var(--term-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .mod-label { font-size: 12px; font-weight: 600; color: #94a3b8; margin-right: 4px; }
+    .mod-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid #293548;
+      background: rgba(15, 23, 42, 0.7);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .mod-chip input { accent-color: #38bdf8; cursor: pointer; }
+    .mod-chip.checked { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); color: #ffffff; }
+    .term-code-box {
+      position: relative;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+    .term-code-box pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: #e2e8f0; }
+    .copy-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: #334155; }
+    .copy-btn.copied { background: #065f46; border-color: #10b981; color: #ecfdf5; }
+
+    /* Unlocked Strip */
+    .unlocked-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+    .unlocked-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .unlocked-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .unlocked-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+    }
+    .unlocked-item .u-name { font-family: var(--font-mono); font-weight: 700; color: var(--primary); }
+    .unlocked-item .u-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-subtle); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.025em; }
+    .section-head p { margin: 0; color: var(--ink-muted); font-size: 15.5px; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.12); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .card-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .tag-blue { background: var(--primary-soft); color: var(--primary); border-color: rgba(37, 99, 235, 0.2); }
+    .card-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 14px; min-height: 42px; }
+    .cmd-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #334155;
+    }
+    .card-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .link-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .link-btn.primary:hover { background: var(--primary-hover); }
+    .link-btn:hover { background: var(--surface-muted); }
+
+    /* Showcase Media */
+    .media-frame {
+      background: var(--term-bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--term-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .media-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--term-border);
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .media-frame img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: #0b1120; }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search-input {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13.5px;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    /* Compatibility Table */
+    .compat-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    .compat-table th, .compat-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    .compat-table th { background: var(--surface-muted); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-muted); }
+    .compat-table tr:last-child td { border-bottom: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--ink-subtle);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#0F172A"/>
+          <path d="M8 19L14 7L20 19H16.6L14 13.6L11.4 19H8Z" fill="#38BDF8"/>
+          <circle cx="14" cy="20.5" r="2" fill="#2563EB"/>
+        </svg>
+        <span>agy-marketplace</span>
+        <span class="brand-badge" id="catalog-ver">v1.2.1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#installer" data-i18n="nav_installer">Installer</a>
+        <a href="#plugins" data-i18n="nav_plugins">Plugins &amp; CLIs</a>
+        <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
+        <a href="#ecosystem" data-i18n="nav_ecosystem">28-Project Hub</a>
+        <a href="#compat" data-i18n="nav_compat">Compatibility</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-ghost" id="lang-toggle" type="button">中文 / EN</button>
+        <a class="btn-ghost" href="https://github.com/yangdw2024/agy-marketplace" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span data-i18n="hero_pill">Antigravity 2.0 Catalog · Zero-Schema-Tax Agent CLIs · MIT</span>
+        </div>
+        <h1 data-i18n-html="hero_title">One Interactive Hub for <span class="accent">Antigravity Plugins</span> &amp; 28 Open-Source Tools</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          SHA256-verified Antigravity 2.0 plugin bundles, zero-schema-tax --json Agent CLIs, and dedicated websites for every computational chemistry and local-first AI infrastructure project by yangdw2024.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#installer" data-i18n="cta_install">Configure &amp; Install ↓</a>
+          <a class="btn-secondary" href="#ecosystem" data-i18n="cta_browse">Explore 28 Project Sites</a>
+          <a class="btn-secondary" href="https://github.com/yangdw2024/yangdw2024" target="_blank" rel="noopener">Profile ↗</a>
+        </div>
+
+        <div class="terminal-wrap" id="installer">
+          <div class="term-header">
+            <div style="display:flex;align-items:center;">
+              <div class="term-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div>
+              <span class="term-title">terminal — agy-marketplace installer</span>
+            </div>
+            <div class="term-tabs" role="tablist">
+              <button class="term-tab active" data-tab="pwsh" type="button">Windows PowerShell</button>
+              <button class="term-tab" data-tab="unix" type="button">macOS / Linux</button>
+              <button class="term-tab" data-tab="agy" type="button">agy CLI</button>
+              <button class="term-tab" data-tab="clis" type="button">Companion CLIs</button>
+            </div>
+          </div>
+          <div class="term-modules">
+            <span class="mod-label" data-i18n="select_plugins">Modules:</span>
+            <label class="mod-chip checked"><input type="checkbox" class="plug-cb" value="agy-local-browser" checked /> agy-local-browser</label>
+            <label class="mod-chip checked"><input type="checkbox" class="plug-cb" value="agy-omni-desktop" checked /> agy-omni-desktop</label>
+            <label class="mod-chip checked"><input type="checkbox" class="plug-cb" value="agy-hpc-copilot" checked /> agy-hpc-copilot</label>
+            <label class="mod-chip checked"><input type="checkbox" class="plug-cb" value="agy-quantchem-suite" checked /> agy-quantchem-suite</label>
+            <label class="mod-chip"><input type="checkbox" id="include-clis" /> <span data-i18n="with_clis">+ Companion CLIs</span></label>
+          </div>
+          <div class="term-code-box">
+            <button class="copy-btn" id="copy-cmd" type="button">Copy</button>
+            <pre id="cmd-output"></pre>
+          </div>
+        </div>
+
+        <div class="unlocked-bar">
+          <div class="unlocked-head">
+            <span data-i18n="unlocked_title">Unlocked Agent CLIs, MCP Bridges &amp; Slash Skills</span>
+            <span class="tag tag-blue" id="unlocked-count">4 / 4 Selected</span>
+          </div>
+          <div class="unlocked-grid" id="unlocked-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plugins">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="plugins_h2">Antigravity 2.0 Plugins + Companion Agent CLIs</h2>
+          <p data-i18n="plugins_p">Every bundle pairs a SHA256-verified Antigravity plugin with a deterministic --json CLI and dry-run safety gates.</p>
+        </div>
+        <div class="grid-2" id="plugins-grid"></div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="showcase_h2">Live Visual Showcase</h2>
+          <p data-i18n="showcase_p">Recorded directly from real desktop, CDP browser, HPC portal, and quantum chemistry workflows.</p>
+        </div>
+        <div class="grid-2">
+          <div class="media-frame">
+            <div class="media-bar"><span>agy-omni-desktop · Demo Studio v2</span><a href="https://yangdw2024.github.io/omni-desktop-mcp/">Site ↗</a></div>
+            <img src="https://raw.githubusercontent.com/yangdw2024/omni-desktop-mcp/main/docs/media/demo.gif" alt="agy-omni-desktop demo" loading="lazy" />
+          </div>
+          <div class="media-frame">
+            <div class="media-bar"><span>agy-local-browser · CDP &amp; OAuth 2.1</span><a href="https://yangdw2024.github.io/local-browser-mcp/">Site ↗</a></div>
+            <img src="https://raw.githubusercontent.com/yangdw2024/local-browser-mcp/main/docs/media/demo.gif" alt="agy-local-browser demo" loading="lazy" />
+          </div>
+          <div class="media-frame">
+            <div class="media-bar"><span>agy-hpc-copilot · Web HPC + Slurm</span><a href="https://yangdw2024.github.io/hpc-web-copilot/">Site ↗</a></div>
+            <img src="https://raw.githubusercontent.com/yangdw2024/hpc-web-copilot/main/docs/media/demo.gif" alt="agy-hpc-copilot demo" loading="lazy" />
+          </div>
+          <div class="media-frame">
+            <div class="media-bar"><span>agy-quantchem-suite · Gaussian 16 Hub</span><a href="https://yangdw2024.github.io/gaussian-dsh-plugin/">Site ↗</a></div>
+            <img src="https://raw.githubusercontent.com/yangdw2024/gaussian-dsh-plugin/main/docs/media/demo.gif" alt="agy-quantchem-suite demo" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="eco_h2">28-Project Open-Source Website Directory</h2>
+          <p data-i18n="eco_p">Every original repository by yangdw2024 ships its own dedicated GitHub Pages product site.</p>
+        </div>
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button class="filter-btn active" data-cat="all" type="button">All (28)</button>
+            <button class="filter-btn" data-cat="chem" type="button">Chem &amp; HPC (8)</button>
+            <button class="filter-btn" data-cat="ai" type="button">AI &amp; MCP Infra (9)</button>
+            <button class="filter-btn" data-cat="tools" type="button">Desktop, Ops &amp; DSH (11)</button>
+          </div>
+          <input class="search-input" id="eco-search" type="search" placeholder="Search project, stack, keyword..." />
+        </div>
+        <div class="grid-3" id="eco-grid"></div>
+      </div>
+    </section>
+
+    <section id="compat">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="compat_h2">Runtime &amp; Platform Compatibility</h2>
+          <p data-i18n="compat_p">Verified targets, companion registries, and strict SHA256 catalog checks.</p>
+        </div>
+        <table class="compat-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_plugin">Plugin</th>
+              <th data-i18n="th_cli">CLI Entry</th>
+              <th data-i18n="th_os">OS Support</th>
+              <th data-i18n="th_pkg">Package Registry</th>
+            </tr>
+          </thead>
+          <tbody id="compat-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;">
+      <span>© 2026 <a href="https://github.com/yangdw2024" style="text-decoration:underline;">yangdw2024</a> · ORCID 0009-0006-6247-4924 · MIT License</span>
+      <span>DOI: <a href="https://doi.org/10.5281/zenodo.24932667" style="text-decoration:underline;">10.5281/zenodo.24932667</a> · <a href="https://github.com/yangdw2024/agy-marketplace" style="text-decoration:underline;">Source Repository</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const FALLBACK_PLUGINS = [
+      {
+        name: "agy-local-browser",
+        version: "0.12.1",
+        cli: "local-browser-mcp",
+        install: "npm install -g local-browser-mcp",
+        os: "Windows · macOS · Linux",
+        pkg: "npm: local-browser-mcp",
+        site: "https://yangdw2024.github.io/local-browser-mcp/",
+        repo: "https://github.com/yangdw2024/local-browser-mcp",
+        desc_en: "Drives real Chrome/Edge/Brave over CDP with isolated Research Profile, Site Adapters, QR Handoff, and OAuth 2.1 gateway.",
+        desc_zh: "通过 CDP 驱动真实 Chrome/Edge/Brave，内置隔离研究配置、站点适配器、扫码接管与 OAuth 2.1 多路由网关。",
+        commands: ["doctor", "tabs", "open", "read", "click", "gateway", "ask", "serve"],
+        skill: "gemini-local-control"
+      },
+      {
+        name: "agy-omni-desktop",
+        version: "0.6.1",
+        cli: "omni-desktop",
+        install: 'pip install "omni-desktop-mcp[full]"',
+        os: "Windows (macOS/Linux exp.)",
+        pkg: "PyPI: omni-desktop-mcp · npm: @yangdw2024/omni-desktop-mcp",
+        site: "https://yangdw2024.github.io/omni-desktop-mcp/",
+        repo: "https://github.com/yangdw2024/omni-desktop-mcp",
+        desc_en: "Windows desktop GUI automation via COM UIA tree diffs, PrintWindow background capture, dual OCR, and Demo Studio v2.",
+        desc_zh: "基于 COM UIA 树差分、后台 PrintWindow 截图、双引擎 OCR 与 Demo Studio v2 的工业级桌面自动化。",
+        commands: ["windows", "observe", "act", "status", "doctor", "media", "record", "ghost-cursor"],
+        skill: "omni-desktop-control"
+      },
+      {
+        name: "agy-hpc-copilot",
+        version: "1.2.1",
+        cli: "hpc-web-copilot",
+        install: "npm install -g @yangdw2024/hpc-web-copilot",
+        os: "Windows · macOS · Linux",
+        pkg: "npm: @yangdw2024/hpc-web-copilot",
+        site: "https://yangdw2024.github.io/hpc-web-copilot/",
+        repo: "https://github.com/yangdw2024/hpc-web-copilot",
+        desc_en: "Zero-hardcoding copilot for port-22-blocked university Web HPC portals (KKVIEW/Sugon/Open OnDemand) & SSH Slurm/SGE/PBS.",
+        desc_zh: "零硬编码高校 Web 超算门户（KKVIEW/曙光/Open OnDemand）与 Slurm/SGE/PBS SSH 集群协同助手。",
+        commands: ["status", "profiles", "probe", "gen-job", "qr-handoff", "install"],
+        skill: "hpc-web-copilot"
+      },
+      {
+        name: "agy-quantchem-suite",
+        version: "0.9.2",
+        cli: "gp-cli / quantchem",
+        install: "npm install -g @yangdw2024/gp",
+        os: "Windows (Linux partial)",
+        pkg: "npm: @yangdw2024/gp",
+        site: "https://yangdw2024.github.io/gaussian-dsh-plugin/",
+        repo: "https://github.com/yangdw2024/gaussian-dsh-plugin",
+        desc_en: "Gaussian 16 + Multiwfn Mission Control: SMILES-to-3D, Link-error diagnosis, journal SI packaging, and 3-layer execution gate.",
+        desc_zh: "Gaussian 16 + Multiwfn 量化控制台：SMILES 转 3D、Link 报错自愈、期刊 SI 打包与三层执行安全门。",
+        commands: ["doctor", "scan", "parse", "audit", "heal", "si", "repl", "mcp"],
+        skill: "quantchem-suite"
+      }
+    ];
+
+    const ECOSYSTEM = [
+      { name: "CalChem", cat: "chem", ver: "v0.5.0", stack: "Rust · CUDA", desc_en: "Native Rust quantum chemistry solver (SCF/DFT/TD-DFT/gradients) with Gaussian/ORCA/PySCF adapters.", desc_zh: "原生 Rust 量子化学求解器（SCF/DFT/TD-DFT/梯度），兼容 Gaussian/ORCA/PySCF 校验。" },
+      { name: "MolForge", cat: "chem", ver: "v0.10.0", stack: "Electron · WebGPU · Rust", desc_en: "AI-assisted 2D/3D structure prep, provenance ledger, and local QC/MD orchestration workbench.", desc_zh: "AI 辅助 2D/3D 分子建模、溯源账本与本地量化/动力学调度工作台。" },
+      { name: "MolNova", cat: "chem", ver: "v4.2.1", stack: "Rust · wgpu · WGSL", desc_en: "Pure native GPU molecular, MD trajectory, and volumetric desktop visualizer vs VMD.", desc_zh: "纯原生 Rust + WebGPU 分子体系、MD 轨迹与体渲染桌面可视化引擎。" },
+      { name: "WaveCraft", cat: "chem", ver: "v4.0.10", stack: "Rust · React · Three.js", desc_en: "High-precision f64 wavefunction analysis & 300 DPI BWR export workbench for Multiwfn 3.8.", desc_zh: "面向 Multiwfn 3.8 的高精度 f64 波函数分析与 300 DPI BWR 科研出图工作台。" },
+      { name: "GROMACS-GUI", cat: "chem", ver: "v4.4.0", stack: "Python · PyQt5", desc_en: "Reproducible OPV solvent-evaporation annealing, PLUMED, MM/PBSA & pre-run MDP validation.", desc_zh: "可复现 OPV 溶剂蒸发退火、PLUMED、MM/PBSA 与 MDP 预检的 PyQt5 工作台。" },
+      { name: "DynaMol", cat: "chem", ver: "v1.8.0", stack: "Rust · CUDA", desc_en: "Clean-room Rust + CUDA classical MD engine for OPV thin-film equilibration & GROMACS force fields.", desc_zh: "Clean-room Rust + CUDA 经典分子动力学引擎，适配 OPV 薄膜平衡与 GROMACS 力场。" },
+      { name: "gaussian-dsh-plugin", cat: "chem", ver: "v0.9.2", stack: "Python · MCP · JS", desc_en: "3-layer safety-gated Gaussian 16 + Multiwfn MCP server, CLI & Antigravity plugin.", desc_zh: "三层安全门控的 Gaussian 16 + Multiwfn MCP 服务、CLI 与 Antigravity 插件。" },
+      { name: "hpc-quantchem-workflow", cat: "chem", ver: "v1.0.3", stack: "Python · Shell · Skill", desc_en: "Zero-hardcoding SSH cluster (SGE/Slurm/PBS) quantchem & Marcus rate calculation suite.", desc_zh: "零硬编码 SSH 集群（SGE/Slurm/PBS）量化表征与 Marcus 电荷转移速率套件。" },
+      { name: "hpc-web-copilot", cat: "ai", ver: "v1.2.1", stack: "Node · CDP · xterm.js", desc_en: "CDP + xterm.js bridge for port-22-blocked university Web HPC portals & Slurm clusters.", desc_zh: "面向封禁 22 端口的高校 Web 超算门户的 CDP + xterm.js 内核直连协同插件。" },
+      { name: "LoomGate", cat: "ai", ver: "v2.1.1", stack: "Rust · Tauri 2 · TS", desc_en: "Local-first AI gateway for Claude Code, Codex & Gemini CLI with sticky cache routing & Ctrl+C stop-loss.", desc_zh: "面向 Claude Code/Codex/Gemini CLI 的本地 Rust 网关，支持前缀缓存路由与止损中断。" },
+      { name: "local-browser-mcp", cat: "ai", ver: "v0.12.1", stack: "TypeScript · CDP · MCP", desc_en: "Least-privilege browser CDP bridge & OAuth 2.1 multi-MCP gateway with prompt-injection defense.", desc_zh: "最小权限浏览器 CDP 桥接与 OAuth 2.1 多路网关，内置隔离环境与提示注入防护。" },
+      { name: "omni-desktop-mcp", cat: "ai", ver: "v0.6.1", stack: "Python · Win32 UIA", desc_en: "Compact UIA tree-diff + dual OCR + background-first Windows desktop automation MCP.", desc_zh: "紧凑 UIA 树差分、双 OCR 与后台优先的 Windows 桌面自动化 MCP 服务。" },
+      { name: "evolve-os", cat: "ai", ver: "v0.2.1", stack: "Rust · SQLite WAL", desc_en: "Multi-island MAP-Elites local code evolution loop with Docker sandbox & holdout rollback.", desc_zh: "多岛屿 MAP-Elites 本地代码演化引擎，内置 Docker 沙盒与留出集回滚保护。" },
+      { name: "SealKiln", cat: "ai", ver: "v0.2.0", stack: "Python · Docker · AGPL", desc_en: "One-Order-One-Sandbox automated fulfillment kiln with host LLM budget proxy & sealed delivery.", desc_zh: "一单一个隔离 Docker 沙盒的自动化交付窑，配宿主机 LLM 预算熔断代理。" },
+      { name: "OmniThread", cat: "ai", ver: "v0.2.0", stack: "Python · SQLite FTS5", desc_en: "Local-first universal conversation & AI Agent memory hub with hardened Web UI, CLI & MCP.", desc_zh: "本地优先全平台对话与 AI Agent 记忆中枢，集成了加固 Web UI、CLI 与 MCP。" },
+      { name: "mutepilot", cat: "ai", ver: "v0.1.0", stack: "TypeScript · pgvector", desc_en: "Silent-first enterprise group-chat AI gateway (Feishu/WeCom/DingTalk) with HITL & budget breaker.", desc_zh: "静默优先的企业群聊 AI 网关（飞书/企微/钉钉），支持人工审批与 Redis 预算熔断。" },
+      { name: "BenchCraft", cat: "ai", ver: "v0.1.1", stack: "Python · React · Docker", desc_en: "Zero-cost GitHub-native AI benchmark platform with 32 containerized tasks & live leaderboard.", desc_zh: "零成本 GitHub 原生 AI 评测平台，含 32 道无网容器考题与实时排行榜。" },
+      { name: "agy-marketplace", cat: "tools", ver: "v1.2.1", stack: "JSON · PowerShell · Python", desc_en: "Self-hosted Antigravity 2.0 Plugins + Agent-First CLIs catalog with SHA256 verification.", desc_zh: "自托管 Antigravity 2.0 插件与 Agent CLI 市场目录，支持 SHA256 严格校验。" },
+      { name: "LexiPatch", cat: "tools", ver: "v2.0.2", stack: "Rust · Tauri 2 · SQLite", desc_en: "Format-preserving software localization & standalone .exe binary patcher.", desc_zh: "译铸：保留格式与注释的软件汉化与独立 .exe 补丁铸造桌面平台。" },
+      { name: "ForgePack", cat: "tools", ver: "v3.1.2", stack: "Rust · Win32", desc_en: "Native Rust Windows installer compiler (.iss compatible) with multi-10GB spanning.", desc_zh: "原生 Rust Windows 安装包编译器（兼容 .iss），支持超 10 GB 分卷与极速打包。" },
+      { name: "VPSForge", cat: "tools", ver: "v0.1.2", stack: "Ansible · Python CLI", desc_en: "Idempotent, rollback-safe VPS provisioning framework with Caddy TLS & anti-lockout.", desc_zh: "幂等且支持防失联回滚的 VPS 自动化编排框架，内置 Caddy TLS 与诊断。" },
+      { name: "wbot-lab", cat: "tools", ver: "v1.2.0", stack: "Node · SQLite · MCP", desc_en: "Local read-only WeChat 4.x group analytics, heatmaps, memos & MCP server.", desc_zh: "本地只读微信 4.x 群聊榜单分析、热力图、个人备忘提取与 MCP 接口。" },
+      { name: "AuthLens", cat: "tools", ver: "v2.0.0", stack: "Chrome/Edge MV3", desc_en: "Local-first sign-in & OAuth error diagnostics extension for Chrome and Edge.", desc_zh: "Chrome/Edge 本地优先登录状态与 OAuth 错误诊断浏览器扩展。" },
+      { name: "dsh-silkline", cat: "tools", ver: "v0.3.3", stack: "TypeScript · E2EE PWA", desc_en: "Zero-install mobile E2EE v2 approval & concurrent question race PWA for DSH.", desc_zh: "DSH 丝鸢：零安装移动端 E2EE v2 审批与异步抢答 PWA 插件。" },
+      { name: "dsh-net-hub", cat: "tools", ver: "v3.0.2", stack: "TypeScript · Mihomo", desc_en: "Cross-platform network X-Ray, port radar, TTFT lab & live Mihomo/Clash cockpit.", desc_zh: "跨平台网络透视仪、端口雷达、AI 首字延迟测试与 Mihomo/Clash 控制台。" },
+      { name: "dsh-omni-find", cat: "tools", ver: "v1.1.4", stack: "TypeScript · CSS.highlights", desc_en: "Non-destructive Ctrl+F Spotlight search plugin for DSH & browsers.", desc_zh: "基于 CSS.highlights 的非侵入式 Ctrl+F Spotlight 全局高亮搜索插件。" },
+      { name: "dsh-plugin-marginalia", cat: "tools", ver: "v0.4.8", stack: "TypeScript · DSH", desc_en: "Right-sidebar side-channel Q&A panel plugin for DeepSeek Harness.", desc_zh: "DeepSeek Harness 右侧栏旁路问答（Marginalia）侧边插件。" },
+      { name: "osc-papers-daily", cat: "tools", ver: "v2.0.0", stack: "Next.js 14 · TypeScript", desc_en: "Automated daily academic paper aggregator for organic solar cells (OSC).", desc_zh: "有机太阳能电池（OSC）每日最新顶刊文献自动追踪与聚合平台。" }
+    ];
+
+    const I18N = {
+      en: {
+        nav_installer: "Installer",
+        nav_plugins: "Plugins & CLIs",
+        nav_showcase: "Showcase",
+        nav_ecosystem: "28-Project Hub",
+        nav_compat: "Compatibility",
+        hero_pill: "Antigravity 2.0 Catalog · Zero-Schema-Tax Agent CLIs · MIT",
+        hero_title: 'One Interactive Hub for <span class="accent">Antigravity Plugins</span> &amp; 28 Open-Source Tools',
+        hero_sub: "SHA256-verified Antigravity 2.0 plugin bundles, zero-schema-tax --json Agent CLIs, and dedicated websites for every computational chemistry and local-first AI infrastructure project by yangdw2024.",
+        cta_install: "Configure & Install ↓",
+        cta_browse: "Explore 28 Project Sites",
+        select_plugins: "Modules:",
+        with_clis: "+ Companion CLIs",
+        unlocked_title: "Unlocked Agent CLIs, MCP Bridges & Slash Skills",
+        plugins_h2: "Antigravity 2.0 Plugins + Companion Agent CLIs",
+        plugins_p: "Every bundle pairs a SHA256-verified Antigravity plugin with a deterministic --json CLI and dry-run safety gates.",
+        showcase_h2: "Live Visual Showcase",
+        showcase_p: "Recorded directly from real desktop, CDP browser, HPC portal, and quantum chemistry workflows.",
+        eco_h2: "28-Project Open-Source Website Directory",
+        eco_p: "Every original repository by yangdw2024 ships its own dedicated GitHub Pages product site.",
+        compat_h2: "Runtime & Platform Compatibility",
+        compat_p: "Verified targets, companion registries, and strict SHA256 catalog checks.",
+        th_plugin: "Plugin",
+        th_cli: "CLI Entry",
+        th_os: "OS Support",
+        th_pkg: "Package Registry"
+      },
+      zh: {
+        nav_installer: "交互安装器",
+        nav_plugins: "插件与 CLI",
+        nav_showcase: "实机演示",
+        nav_ecosystem: "28 项目矩阵",
+        nav_compat: "兼容矩阵",
+        hero_pill: "Antigravity 2.0 插件目录 · 零 Schema 税 Agent CLI · MIT 开源",
+        hero_title: '<span class="accent">Antigravity 插件</span>与 28 个自建开源项目官网总览',
+        hero_sub: "集成 SHA256 严格校验的 Antigravity 2.0 插件套件、--json 终端 CLI 工具链，以及 yangdw2024 名下计算化学与本地优先 AI 基建全系项目独立官网。",
+        cta_install: "勾选模块并生成安装命令 ↓",
+        cta_browse: "浏览 28 个项目官网",
+        select_plugins: "勾选模块:",
+        with_clis: "+ 安装伴生 CLI",
+        unlocked_title: "已选模块解锁的 Agent CLI、MCP 网关与斜杠技能",
+        plugins_h2: "Antigravity 2.0 插件 + 伴生 Agent CLI",
+        plugins_p: "每个插件包均经过 SHA256 校验，并配套确定性 --json 命令行接口与 dry-run 安全护栏。",
+        showcase_h2: "实机工作流演示",
+        showcase_p: "由 omni-desktop-mcp 直接录制的真实桌面、浏览器 CDP、高校超算与量化计算工作流。",
+        eco_h2: "28 个自建开源项目官网矩阵",
+        eco_p: "每个原创仓库均部署独立 GitHub Pages 官网，支持一键跳转安装与源码核验。",
+        compat_h2: "运行环境与包注册表兼容矩阵",
+        compat_p: "跨平台支持范围、npm / PyPI 发行包名与目录严格校验状态。",
+        th_plugin: "插件名称",
+        th_cli: "CLI 入口",
+        th_os: "系统支持",
+        th_pkg: "包注册表"
+      }
+    };
+
+    let lang = localStorage.getItem("agy_site_lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
+    let activeTab = "pwsh";
+    let activeCat = "all";
+    let plugins = FALLBACK_PLUGINS;
+
+    function getSelected() {
+      const checked = Array.from(document.querySelectorAll(".plug-cb:checked")).map(cb => cb.value);
+      return plugins.filter(p => checked.includes(p.name));
+    }
+
+    function renderTerminal() {
+      const selected = getSelected();
+      const withClis = document.getElementById("include-clis").checked;
+      document.querySelectorAll(".mod-chip").forEach(chip => {
+        const cb = chip.querySelector("input");
+        if (cb) chip.classList.toggle("checked", cb.checked);
+      });
+
+      const names = selected.map(s => s.name);
+      const all4 = selected.length === plugins.length;
+      let lines = [];
+
+      if (selected.length === 0) {
+        lines.push(lang === "zh" ? "# 请至少勾选一个插件模块" : "# Select at least one plugin module above");
+      } else if (activeTab === "pwsh") {
+        lines.push("irm https://raw.githubusercontent.com/yangdw2024/agy-marketplace/main/install.ps1 -OutFile install.ps1");
+        if (all4) {
+          lines.push("powershell -ExecutionPolicy Bypass -File .\\install.ps1 -All");
+        } else {
+          lines.push(`powershell -ExecutionPolicy Bypass -File .\\install.ps1 -Plugin ${names.join(",")}`);
+        }
+        if (withClis) {
+          lines.push("", "# Install companion Agent CLIs:");
+          selected.forEach(s => lines.push(s.install));
+        }
+      } else if (activeTab === "unix") {
+        lines.push("git clone --depth 1 https://github.com/yangdw2024/agy-marketplace.git ~/.agents/agy-marketplace");
+        lines.push("python3 ~/.agents/agy-marketplace/scripts/agy_market.py doctor --json");
+        selected.forEach(s => lines.push(`python3 ~/.agents/agy-marketplace/scripts/agy_market.py install ${s.name} --mode all`));
+      } else if (activeTab === "agy") {
+        lines.push("agy plugin validate https://raw.githubusercontent.com/yangdw2024/agy-marketplace/main/marketplace.json --strict");
+        selected.forEach(s => {
+          lines.push(`# ${s.name} v${s.version}`);
+          lines.push(`agy plugin install https://github.com/yangdw2024/${s.repo.split("/").pop()}/releases/download/v${s.version}/${s.name}-${s.version}.zip`);
+        });
+      } else if (activeTab === "clis") {
+        lines.push("# Agent-First CLIs (--json + REPL + --dry-run):");
+        selected.forEach(s => lines.push(`${s.install}   # -> ${s.cli}`));
+      }
+
+      document.getElementById("cmd-output").textContent = lines.join("\n");
+      document.getElementById("unlocked-count").textContent = `${selected.length} / ${plugins.length} ${lang === "zh" ? "已选" : "Selected"}`;
+      document.getElementById("unlocked-grid").innerHTML = selected.map(s => `
+        <div class="unlocked-item">
+          <div class="u-name">${s.cli} <span style="color:#64748b;font-weight:400;">v${s.version}</span></div>
+          <div class="u-meta">skill: ${s.skill} · ${s.commands.slice(0, 4).join(" / ")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPlugins() {
+      document.getElementById("plugins-grid").innerHTML = plugins.map(p => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${p.name}</div>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-subtle);margin-top:2px;">CLI: ${p.cli} · Skill: ${p.skill}</div>
+            </div>
+            <span class="tag tag-blue">v${p.version}</span>
+          </div>
+          <p class="card-desc">${lang === "zh" ? p.desc_zh : p.desc_en}</p>
+          <div class="cmd-pills">${p.commands.map(c => `<span class="cmd-pill">${c}</span>`).join("")}</div>
+          <div class="card-links">
+            <a class="link-btn primary" href="${p.site}">${lang === "zh" ? "项目官网 ↗" : "Website ↗"}</a>
+            <a class="link-btn" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("compat-body").innerHTML = plugins.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong> <span class="tag">v${p.version}</span></td>
+          <td><code>${p.cli}</code></td>
+          <td>${p.os}</td>
+          <td><code>${p.pkg}</code></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderEcosystem() {
+      const q = document.getElementById("eco-search").value.trim().toLowerCase();
+      const filtered = ECOSYSTEM.filter(item => {
+        if (activeCat !== "all" && item.cat !== activeCat) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.stack.toLowerCase().includes(q) ||
+          item.desc_en.toLowerCase().includes(q) ||
+          item.desc_zh.includes(q)
+        );
+      });
+      document.getElementById("eco-grid").innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">${item.name}</div>
+            <span class="tag">${item.ver}</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--primary);margin-bottom:8px;">${item.stack}</div>
+          <p class="card-desc">${lang === "zh" ? item.desc_zh : item.desc_en}</p>
+          <div class="card-links">
+            <a class="link-btn primary" href="https://yangdw2024.github.io/${item.name}/">${lang === "zh" ? "官网 ↗" : "Website ↗"}</a>
+            <a class="link-btn" href="https://github.com/yangdw2024/${item.name}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function applyLang() {
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById("lang-toggle").textContent = lang === "zh" ? "EN / 中文" : "中文 / EN";
+      renderPlugins();
+      renderEcosystem();
+      renderTerminal();
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      localStorage.setItem("agy_site_lang", lang);
+      applyLang();
+    });
+
+    document.querySelectorAll(".term-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".term-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderTerminal();
+      });
+    });
+
+    document.querySelectorAll(".plug-cb, #include-clis").forEach(cb => {
+      cb.addEventListener("change", renderTerminal);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderEcosystem();
+      });
+    });
+
+    document.getElementById("eco-search").addEventListener("input", renderEcosystem);
+
+    document.getElementById("copy-cmd").addEventListener("click", async () => {
+      const text = document.getElementById("cmd-output").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copy-cmd");
+        btn.textContent = lang === "zh" ? "已复制 ✓" : "Copied ✓";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1600);
+      } catch (_) {}
+    });
+
+    // Live sync versions from marketplace.json when served by Pages
+    fetch("./marketplace.json")
+      .then(r => (r.ok ? r.json() : null))
+      .then(cat => {
+        if (!cat || !Array.isArray(cat.plugins)) return;
+        const byName = Object.fromEntries(cat.plugins.map(x => [x.name, x]));
+        plugins = plugins.map(p => {
+          const live = byName[p.name];
+          if (!live) return p;
+          return {
+            ...p,
+            version: live.version || p.version,
+            commands: (live.cli && live.cli.commands) ? live.cli.commands : p.commands,
+            install: (live.cli && live.cli.install) ? live.cli.install : p.install
+          };
+        });
+        applyLang();
+      })
+      .catch(() => {});
+
+    applyLang();
+  </script>
+</body>
+</html>

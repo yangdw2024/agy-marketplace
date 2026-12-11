@@ -81,7 +81,7 @@
         "hpc-web-copilot"
       ],
       "plugin": "agy-hpc-copilot",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "summary": "Zero-hardcoding HPC CLI reading external ~/.hpc-web-copilot/profiles/ (profiles/probe/status/gen-job/qr-handoff) for university Web portals & Slurm/SGE/PBS clusters.",
       "commands": [
         "status",
@@ -115,7 +115,7 @@
         "gp"
       ],
       "plugin": "agy-quantchem-suite",
-      "version": "0.9.1",
+      "version": "0.9.2",
       "summary": "Pure Quantum Chemistry CLI & stateful campaign REPL (scan/parse/audit/heal/si/doctor) with 3-layer execution safety gate (GAUSSIAN_ALLOW_REAL_EXECUTION=false).",
       "commands": [
         "doctor",
