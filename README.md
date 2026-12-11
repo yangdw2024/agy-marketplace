@@ -1,6 +1,7 @@
 # yangdw2024 Antigravity Plugin Marketplace
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24932667.svg)](https://doi.org/10.5281/zenodo.24932667)
+[![Release](https://img.shields.io/github/v/release/yangdw2024/agy-marketplace?style=flat-square&color=2563eb&label=Release)](https://github.com/yangdw2024/agy-marketplace/releases) [![CI](https://img.shields.io/github/actions/workflow/status/yangdw2024/agy-marketplace/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/yangdw2024/agy-marketplace/actions/workflows/ci.yml) [![Website](https://img.shields.io/badge/Website-Live_Portal-2563eb?style=flat-square&logo=githubpages&logoColor=white)](https://yangdw2024.github.io/agy-marketplace/) [![License](https://img.shields.io/github/license/yangdw2024/agy-marketplace?style=flat-square)](LICENSE) [![Platform](https://img.shields.io/badge/platform-Windows_%7C_macOS_%7C_Linux-475569?style=flat-square)](https://yangdw2024.github.io/agy-marketplace/)
 
 A self-hosted **Plugins + Agent CLIs** catalog (`marketplace.json` + `clis.json`) for Antigravity 2.0 and zero-schema-tax terminal agents by **yangdw2024**.
 
@@ -77,3 +78,10 @@ agy plugin validate https://raw.githubusercontent.com/yangdw2024/agy-marketplace
 ## License
 
 MIT
+
+---
+
+## Governance & Resources
+
+- **Interactive Website**: [https://yangdw2024.github.io/agy-marketplace/](https://yangdw2024.github.io/agy-marketplace/)
+- **Trust & Policies**: [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
