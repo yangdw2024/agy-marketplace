@@ -147,7 +147,7 @@
     {
       "name": "agy-quantchem-suite",
       "description": "Computational chemistry Mission Control & Open-Source Software Hub: molecule pipeline matrix, peer-reviewer auditor, self-healing .gjf generator, journal SI packager, and 17 Gaussian MCP tools.",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "author": {
         "name": "yangdw2024"
       },
@@ -164,8 +164,8 @@
         "opv"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.9.2/agy-quantchem-suite-0.9.2.zip",
-        "sha256": "23a1475ce9b11eafc1b2bd652793a1d1be8eee413a2184b1bbed4f06eaf71b52"
+        "url": "https://github.com/yangdw2024/gaussian-dsh-plugin/releases/download/v0.9.3/agy-quantchem-suite-0.9.3.zip",
+        "sha256": "87ed8b156d2fad7f2ff387c837a9bf3e2953ee4ff1ac51ff0d0288642cbaaf1b"
       },
       "cli": {
         "entry": "gp-cli",
