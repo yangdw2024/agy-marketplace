@@ -33,8 +33,8 @@ class TestCliHubAndMetaSkill(unittest.TestCase):
     def test_agy_market_search_info_doctor_and_dry_run_install(self) -> None:
         all_res = agy_market.cmd_search("")
         self.assertTrue(all_res["ok"])
-        self.assertEqual(all_res["data"]["plugins_count"], 4)
-        self.assertEqual(all_res["data"]["clis_count"], 4)
+        self.assertEqual(all_res["data"]["plugins_count"], 5)
+        self.assertEqual(all_res["data"]["clis_count"], 5)
 
         gp_res = agy_market.cmd_search("quantchem", kind="cli")
         self.assertEqual(gp_res["data"]["clis_count"], 1)
@@ -52,7 +52,7 @@ class TestCliHubAndMetaSkill(unittest.TestCase):
 
         doc = agy_market.cmd_doctor()
         self.assertTrue(doc["ok"])
-        self.assertEqual(len(doc["data"]["clis"]), 4)
+        self.assertEqual(len(doc["data"]["clis"]), 5)
         self.assertIn("python", doc["data"]["tooling"])
 
         code_inst, inst_dry = agy_market.cmd_install("agy-omni-desktop", mode="all", dry_run=True)

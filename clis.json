@@ -9,7 +9,7 @@
         "local-browser-mcp"
       ],
       "plugin": "agy-local-browser",
-      "version": "0.12.1",
+      "version": "0.13.0",
       "summary": "Real Chrome/Edge/Brave CDP CLI (open/read/click/type/screenshot/network/tabs), local read-only Site Adapters, two-stage QR handoff (wait-for-human --begin/--complete), and OAuth 2.1 multi-MCP gateway.",
       "commands": [
         "doctor",
@@ -115,7 +115,7 @@
         "gp"
       ],
       "plugin": "agy-quantchem-suite",
-      "version": "0.9.2",
+      "version": "0.9.3",
       "summary": "Pure Quantum Chemistry CLI & stateful campaign REPL (scan/parse/audit/heal/si/doctor) with 3-layer execution safety gate (GAUSSIAN_ALLOW_REAL_EXECUTION=false).",
       "commands": [
         "doctor",
@@ -145,6 +145,35 @@
       ],
       "powershell_note": "In Windows PowerShell use gp-cli or quantchem (bare gp aliases Get-ItemProperty).",
       "homepage": "https://github.com/yangdw2024/gaussian-dsh-plugin"
+    },
+    {
+      "name": "flowbridge",
+      "aliases": [
+        "flowbridge"
+      ],
+      "plugin": "agy-flowbridge",
+      "version": "0.1.0",
+      "summary": "Zero-Playwright Chrome MV3 bridge & SQLite async queue CLI (status/gen/ui/mcp/mcp-config) for Google Flow image/video generation with --no-spend credit guard.",
+      "commands": [
+        "status",
+        "gen",
+        "ui",
+        "mcp",
+        "mcp-config"
+      ],
+      "json_flag": "",
+      "repl": false,
+      "dry_run": true,
+      "packages": {
+        "npm": "@yangdw2024/flowbridge"
+      },
+      "install_cmds": [
+        "npm install -g @yangdw2024/flowbridge"
+      ],
+      "detect_binaries": [
+        "flowbridge"
+      ],
+      "homepage": "https://github.com/yangdw2024/flowbridge"
     }
   ]
 }

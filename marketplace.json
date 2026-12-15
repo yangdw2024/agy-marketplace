@@ -190,6 +190,46 @@
         ],
         "install": "npm install -g @yangdw2024/gp"
       }
+    },
+    {
+      "name": "agy-flowbridge",
+      "description": "Zero-Playwright Chrome MV3 bridge, SQLite async queue daemon, lightweight Web preview panel, and minimal 4-tool MCP server for Google Flow.",
+      "version": "0.1.0",
+      "author": {
+        "name": "yangdw2024"
+      },
+      "homepage": "https://github.com/yangdw2024/flowbridge",
+      "repository": "https://github.com/yangdw2024/flowbridge",
+      "license": "MIT",
+      "keywords": [
+        "google-flow",
+        "mcp",
+        "chrome-extension",
+        "sqlite",
+        "veo",
+        "imagen",
+        "media"
+      ],
+      "source": {
+        "url": "https://github.com/yangdw2024/flowbridge/releases/download/v0.1.0/agy-flowbridge-0.1.0.zip",
+        "sha256": "4d352adefd1e90a829c1442d6b636e86866fffccfd247cc67aec9591ca492198"
+      },
+      "cli": {
+        "entry": "flowbridge",
+        "aliases": [
+          "flowbridge"
+        ],
+        "json": true,
+        "repl": false,
+        "commands": [
+          "status",
+          "gen",
+          "ui",
+          "mcp",
+          "mcp-config"
+        ],
+        "install": "npm install -g @yangdw2024/flowbridge"
+      }
     }
   ]
 }
