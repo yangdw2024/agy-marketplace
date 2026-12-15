@@ -152,7 +152,7 @@
         "flowbridge"
       ],
       "plugin": "agy-flowbridge",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "summary": "Zero-Playwright Chrome MV3 bridge & SQLite async queue CLI (status/gen/ui/mcp/mcp-config) for Google Flow image/video generation with --no-spend credit guard.",
       "commands": [
         "status",
