@@ -60,7 +60,7 @@
     {
       "name": "agy-omni-desktop",
       "description": "Industrial Windows desktop GUI automation via COM UIA tree diffs, background PrintWindow capture, dual OCR, and Macro v2 playbooks.",
-      "version": "0.6.1",
+      "version": "0.7.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -76,8 +76,8 @@
         "computer-use"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.6.1/agy-omni-desktop-0.6.1.zip",
-        "sha256": "b195a0b8f61a2b4eb8797bfef89fc5a1e07b7c8ec6047f69733058428315ccf9"
+        "url": "https://github.com/yangdw2024/omni-desktop-mcp/releases/download/v0.7.0/agy-omni-desktop-0.7.0.zip",
+        "sha256": "81edbcbccf0b2ecaad0db22b6746369fbf79ae25a605cc9b3f6f736ae6adb3c4"
       },
       "cli": {
         "entry": "omni-desktop",
