@@ -194,7 +194,7 @@
     {
       "name": "agy-flowbridge",
       "description": "Zero-Playwright Chrome MV3 bridge, SQLite async queue daemon, lightweight Web preview panel, and minimal 4-tool MCP server for Google Flow.",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -211,8 +211,8 @@
         "media"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/flowbridge/releases/download/v0.1.2/agy-flowbridge-0.1.2.zip",
-        "sha256": "5dc618a5ecb911c95e46e9a8ff1582ef8b72786c52879eb9eaa4a19a4aa4d2b5"
+        "url": "https://github.com/yangdw2024/flowbridge/releases/download/v0.2.0/agy-flowbridge-0.2.0.zip",
+        "sha256": "40fe4a05d14cfc978af9fdf9fcac0dae24db892fdd2ae1fe5c81cd84e4d9328b"
       },
       "cli": {
         "entry": "flowbridge",
