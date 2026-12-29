@@ -12,7 +12,7 @@
     {
       "name": "agy-local-browser",
       "description": "Real local Chrome/Edge/Brave CDP bridge + OAuth 2.1 multi-MCP gateway for Gemini, ChatGPT, and Claude.ai.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "author": {
         "name": "yangdw2024"
       },
@@ -29,8 +29,8 @@
         "claude"
       ],
       "source": {
-        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v1.1.1/agy-local-browser-1.1.1.zip",
-        "sha256": "26b6324eb41caf959dea5ef330948dd9e834f9cdd312733ecd24c77e02a8c29c"
+        "url": "https://github.com/yangdw2024/local-browser-mcp/releases/download/v1.2.0/agy-local-browser-1.2.0.zip",
+        "sha256": "ae7d81e68c25c2cc0e88be579740ddcc9d36aef4e683e18080a1d794b99d94b8"
       },
       "cli": {
         "entry": "local-browser-mcp",
